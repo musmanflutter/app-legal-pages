@@ -44,7 +44,7 @@ export function renderPage(page, context) {
       ${page.faqs?.length ? faqSection(page.faqs, { heading: page.faqHeading, tabs: page.faqTabs }) : ""}
       ${isAppPage ? "" : ctaBand(page.cta)}
     </main>
-    ${footer()}
+    ${footer(page)}
     ${isAppPage ? "" : mobileCta()}
   </body>
 </html>

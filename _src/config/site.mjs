@@ -113,3 +113,10 @@ export const footerColumns = [
     ],
   },
 ];
+
+// Directory badges shown in the homepage footer. They must stay as normal crawlable links
+// (no nofollow, not hidden). Startup Fame's bot checks its link, so keep that markup exactly as given.
+export const footerBadges = [
+  `<a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img src="https://assets.dang.ai/badges/dang-verified-dark.png" alt="Verified on DANG!" width="160" height="58" loading="lazy" /></a>`,
+  `<a href="https://startupfa.me/s/hubnex-ai?utm_source=hubnexai.com" target="_blank"><img src="https://startupfa.me/badge?t=small&theme=default" alt="Hubnex AI - Featured on Startup Fame" width="240" height="36" /></a>`,
+];

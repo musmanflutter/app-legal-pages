@@ -1,5 +1,5 @@
 // Site footer with a link to every page and the social media accounts.
-import { site, footerColumns, socials } from "../config/site.mjs";
+import { site, footerColumns, socials, footerBadges } from "../config/site.mjs";
 import { socialIcon } from "./social-icons.mjs";
 
 function socialLinks() {
@@ -13,7 +13,13 @@ function socialLinks() {
   return `<ul class="social-list" aria-label="Hubnex AI on social media">${items}</ul>`;
 }
 
-export function footer() {
+// Directory badges, on the homepage only.
+function badges(page) {
+  if (page.url !== "/") return "";
+  return `<div class="footer-badges">${footerBadges.join("")}</div>`;
+}
+
+export function footer(page) {
   const cols = footerColumns
     .map(
       (c) => `<div class="footer-col">
@@ -33,7 +39,7 @@ export function footer() {
         ${cols}
       </div>
       <div class="container footer-bottom">
-        <span>© 2026 ${site.developer} · Pakistan</span>
+        <span>© 2026 ${site.developer} · Pakistan</span>${badges(page)}
         <span>ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity are trademarks of their respective owners. Logos are shown only to identify each provider.</span>
       </div>
     </footer>`;
