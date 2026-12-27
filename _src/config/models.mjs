@@ -76,3 +76,7 @@ export const modelFamilies = [
     ],
   },
 ];
+
+// Totals, used on the pages as {{familyCount}} and {{modelCount}} (chat models; GPT Image 2 for images is extra).
+export const familyCount = modelFamilies.length;
+export const modelCount = modelFamilies.reduce((sum, family) => sum + family.models.length, 0);

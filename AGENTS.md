@@ -18,7 +18,7 @@ node _src/build.mjs
 
 Node.js only, no packages to install. The build must finish with **0 warnings**; it checks title length (30–60 chars), description length (120–160), exactly one `<h1>`, image `alt` text and broken internal links. How pages work and how to add one: `_src/README.md`.
 
-Files that are NOT generated and can be edited directly: `theme.js`, `robots.txt`, `CNAME`, `assets/`.
+Files that are NOT generated and can be edited directly: `theme.js`, `robots.txt`, `CNAME`, `assets/`. The `<32 characters>.txt` file is the IndexNow key; keep it, and keep it matching `_src/indexnow.mjs`.
 
 ## 2. Git
 
@@ -35,7 +35,7 @@ The site itself links to the clean addresses: `/privacy`, `/terms` and `/delete-
 - Facts about the app come from the Google Play listing and `_src/pages/pricing.html`. Don't invent features, numbers, ratings or reviews; leave a gap and ask.
 - Always write "Hubnex AI", never "Hubnex" alone (that name belongs to another company).
 - Developer name: BisonTech Studio. Platform: Android only.
-- The app has seven AI model families: ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity. The model names and which plan includes each are in `_src/config/models.mjs`; update that file (and any text that names models) when the app changes.
+- The app has seven AI model families: ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity. The model names and which plan includes each are in `_src/config/models.mjs`; update that file (and any text that names models) when the app changes. In comparisons, compare families with families and models with models, never our families with another app's model count.
 - Keyword research, with which keyword belongs on which page: `_src/docs/hubnex-keyword-research.md`.
 - Every new page needs a unique title and description, one H1 containing its main keyword, 500+ words for landing pages, and links to and from related pages (add it to the footer in `_src/config/site.mjs`).
 
@@ -47,4 +47,4 @@ The site itself links to the clean addresses: `/privacy`, `/terms` and `/delete-
 
 ## 6. Publishing
 
-GitHub Pages publishes the repo root from the default branch. A push is the release; there is no other deploy step. Folders starting with `_` (like `_src/`) and the files listed in `_config.yml` are not published.
+GitHub Pages publishes the repo root from the default branch. A push is the release; there is no other deploy step. Once a push is live, `node _src/indexnow.mjs` tells Bing which pages changed (Google doesn't use it). Folders starting with `_` (like `_src/`) and the files listed in `_config.yml` are not published.

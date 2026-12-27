@@ -15,6 +15,7 @@ GitHub Pages ignores this folder because its name starts with `_`.
 ```
 _src/
 ├── build.mjs               build script: pages + styles + scripts + sitemap, with SEO checks
+├── indexnow.mjs           run after a push: tells Bing and others which pages changed
 ├── layout.mjs              puts a page together from the components
 ├── config/
 │   ├── site.mjs            site settings: links, GA4 Measurement ID, nav, footer, social accounts
@@ -101,6 +102,7 @@ The post header (title, date, read time, share buttons, cover) is added for you;
 | `{{models}}` | The scrolling strip of model families, logos and model names |
 | `{{modelTable}}` | Table of every model and which plans include it |
 | `{{calculator}}` | The "what you pay today" price calculator |
+| `{{familyCount}}`, `{{modelCount}}` | How many AI families and chat models the app has, counted from `config/models.mjs`. Also works in the front matter |
 | `{{blogList}}` | All blog posts, newest first |
 
 ## Adding a screenshot

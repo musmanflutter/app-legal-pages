@@ -9,6 +9,7 @@ import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderPage } from "./layout.mjs";
 import { site } from "./config/site.mjs";
+import { familyCount, modelCount } from "./config/models.mjs";
 import { pendingScreenshots } from "./components/screenshot.mjs";
 
 const srcDir = dirname(fileURLToPath(import.meta.url));
@@ -62,7 +63,11 @@ function listPages(dir) {
 }
 
 function parsePage(file) {
-  const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  // The model totals are filled in here, before parsing, so they also work in the front matter (FAQs, descriptions).
+  const text = readFileSync(file, "utf8")
+    .replace(/\r\n/g, "\n")
+    .replaceAll("{{familyCount}}", familyCount)
+    .replaceAll("{{modelCount}}", modelCount);
   const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) throw new Error(`${file}: missing "---" front matter`);
   try {
