@@ -35,6 +35,13 @@
   --radius: 22px;
   --radius-lg: 32px;
   --container: 1200px;
+  /* The site uses only these widths, so every page lines up the same way:
+     --w-read for reading columns (articles, legal text, narrow sections, page titles),
+     --w-intro for a centered heading and intro above cards or tables. */
+  --w-read: 760px;
+  --w-intro: 720px;
+  /* One size for every page title (H1) except the homepage hero. */
+  --h1-size: clamp(36px, 5vw, 56px);
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Urbanist", system-ui, sans-serif;

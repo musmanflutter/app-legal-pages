@@ -33,6 +33,14 @@ _src/
 
 To change colors or fonts, edit `styles/tokens.css`. A new style or script file must also be added to `STYLE_FILES` or `SCRIPT_FILES` in `build.mjs`. The site must work without JavaScript; scripts only improve it.
 
+## Layout rules (keep pages consistent)
+
+- **Page title (H1):** one size everywhere (`--h1-size` in `styles/tokens.css`); only the homepage hero is bigger.
+- **Widths:** only two narrow widths. `--w-read` (760px) is for reading columns: articles, legal text, `.container-narrow` sections and page titles. `--w-intro` (720px) is for a centered heading above cards. Everything else uses the full container.
+- **Alignment:** a heading that sits alone above cards, tables or screenshots (`.section-head`, or an `<h2>` directly inside `.section`) is centered. A page title with no screenshot beside it is centered too. Text beside a screenshot (`.split`, `.media-split`) is left-aligned and starts level with the top of the screenshot. Reading columns are centered on the page, with left-aligned text.
+- **Breadcrumbs:** blog posts only.
+- **Logo:** `components/logo.mjs` shows `assets/logo_text_light.png` (dark theme) and `assets/logo_text_dark.png` (light theme).
+
 ## Adding a page
 
 Create `pages/<name>.html`. It starts with JSON front matter between two `---` lines, followed by the page body:
@@ -45,7 +53,6 @@ Create `pages/<name>.html`. It starts with JSON front matter between two `---` l
   "nav": "",
   "title": "Page title, 30 to 60 characters",
   "description": "Meta description, 120 to 160 characters.",
-  "breadcrumb": [["My page", "/my-page/"]],
   "faqs": [{ "q": "Question?", "a": "Answer." }]
 }
 ---
@@ -59,11 +66,12 @@ Front matter fields:
 
 | Field | Required | Meaning |
 |---|---|---|
-| `url` | yes | Public path. `/x/` builds `x/index.html`; `/x.html` builds `x.html` |
+| `url` | yes | Public path. `/x/` builds `x/index.html`; `/x.html` builds `x.html`; `/x` (clean address) builds `x.html`, which GitHub Pages serves at `/x` |
 | `updated` | yes | Last change date, used in `sitemap.xml` |
 | `title`, `description` | yes | `<title>` and meta description |
 | `nav` | no | Key of the header link to highlight (see `config/site.mjs`) |
-| `breadcrumb` | no | Breadcrumb trail after "Home"; also adds BreadcrumbList schema |
+| `breadcrumb` | blog posts | Breadcrumb trail after "Home", plus BreadcrumbList schema. Shown on blog posts only; other pages ignore it |
+| `aliases` | no | Older addresses that must keep working, e.g. `["/limits.html"]`. The build writes the same page there; its canonical tag points to `url` |
 | `faqs` | no | FAQ section at the end of the page, plus FAQPage schema. Each item can have a `group` |
 | `faqTabs` | no | `true` shows the FAQ `group`s as tabs |
 | `faqHeading` | no | Custom heading for the FAQ section |

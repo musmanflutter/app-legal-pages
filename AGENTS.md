@@ -6,7 +6,7 @@ Marketing and legal site for the Hubnex AI Android app, served by GitHub Pages a
 
 These files in the repo root are **generated** and get overwritten on every build:
 
-- `index.html`, `privacy.html`, `terms.html`, `delete-account.html`, `limits.html`
+- `index.html`, `privacy.html`, `terms.html`, `delete-account.html`, `limits.html` (a copy of `/pricing/`)
 - every `*/index.html` page folder (`about/`, `blog/`, `ai-for-students/`, …)
 - `style.css`, `site.js` and `sitemap.xml`
 
@@ -26,11 +26,13 @@ Do not stage, unstage, commit, push or merge. The owner stages changes to review
 
 ## 3. Don't break existing URLs
 
-`/privacy.html`, `/terms.html`, `/delete-account.html` and `/limits.html` are linked from the Android app and the Google Play listing. Keep these URLs. The app opens them with `?theme=light` or `?theme=dark`, which `theme.js` handles.
+`/privacy.html`, `/terms.html`, `/delete-account.html` and `/limits.html` are linked from the Android app and the Google Play listing. Keep these URLs working. The app opens them with `?theme=light` or `?theme=dark`, which `theme.js` handles.
+
+The site itself links to the clean addresses: `/privacy`, `/terms` and `/delete-account` (GitHub Pages serves `privacy.html` there too), and `/pricing/`. The pricing page source is `_src/pages/pricing.html`. Its `"aliases": ["/limits.html"]` makes the build write the same page to `limits.html` as well, with its canonical tag pointing to `/pricing/`.
 
 ## 4. Content rules
 
-- Facts about the app come from the Google Play listing and `_src/pages/limits.html`. Don't invent features, numbers, ratings or reviews; leave a gap and ask.
+- Facts about the app come from the Google Play listing and `_src/pages/pricing.html`. Don't invent features, numbers, ratings or reviews; leave a gap and ask.
 - Always write "Hubnex AI", never "Hubnex" alone (that name belongs to another company).
 - Developer name: BisonTech Studio. Platform: Android only.
 - The app has seven AI model families: ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity. The model names and which plan includes each are in `_src/config/models.mjs`; update that file (and any text that names models) when the app changes.

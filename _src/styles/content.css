@@ -61,8 +61,10 @@ tbody th {
   color: var(--text-soft);
 }
 
+/* Reading column, centered on the page; the text inside stays left-aligned. */
 .prose > * {
-  max-width: 760px;
+  max-width: var(--w-read);
+  margin-inline: auto;
 }
 
 .prose > * + * {
@@ -104,7 +106,7 @@ tbody th {
 
 /* ── LEGAL PAGES ── */
 .legal h1 {
-  font-size: clamp(34px, 5vw, 48px);
+  font-size: var(--h1-size);
   margin-bottom: 8px;
 }
 

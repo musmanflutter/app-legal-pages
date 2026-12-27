@@ -45,7 +45,7 @@ export function priceCalculator() {
         <li>Plus DeepSeek, Grok, Qwen and Perplexity</li>
         <li>One login, one bill</li>
       </ul>
-      <a href="/limits.html">See plans and daily limits</a>
+      <a href="/pricing/">See plans and daily limits</a>
     </div>
   </div>
   <p class="note">Other apps' prices: standard US monthly plans as of ${PRICES_CHECKED}. Each app's limits differ, and Hubnex AI plans have a daily limit. Check each provider for current prices.</p>`;

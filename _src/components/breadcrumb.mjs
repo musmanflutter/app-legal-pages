@@ -1,4 +1,4 @@
-// Breadcrumb trail shown at the top of inner pages.
+// Breadcrumb trail ("Home / Blog / post"), shown on blog posts only.
 
 export function breadcrumb(crumbs) {
   const items = [["Home", "/"], ...crumbs];

@@ -37,6 +37,13 @@
   --radius: 22px;
   --radius-lg: 32px;
   --container: 1200px;
+  /* The site uses only these widths, so every page lines up the same way:
+     --w-read for reading columns (articles, legal text, narrow sections, page titles),
+     --w-intro for a centered heading and intro above cards or tables. */
+  --w-read: 760px;
+  --w-intro: 720px;
+  /* One size for every page title (H1) except the homepage hero. */
+  --h1-size: clamp(36px, 5vw, 56px);
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Urbanist", system-ui, sans-serif;
@@ -180,8 +187,10 @@ p {
   padding: 0 24px;
 }
 
+/* Narrow reading column, centered on the page; the text inside stays left-aligned. */
 .container-narrow > * {
-  max-width: 860px;
+  max-width: var(--w-read);
+  margin-inline: auto;
 }
 
 .section {
@@ -194,11 +203,20 @@ p {
   margin-bottom: 40px;
 }
 
+/* A heading that sits alone above cards, tables or screenshots is centered (with its eyebrow and intro).
+   Headings beside a screenshot (.split, .media-split) and inside reading columns stay left-aligned. */
 .section-head {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
-  max-width: 680px;
+  max-width: var(--w-intro);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section:not(.prose):not(.container-narrow) > h2 {
+  text-align: center;
 }
 
 .section-head p {
@@ -344,8 +362,49 @@ p {
   text-decoration: none;
 }
 
-.brand img {
-  border-radius: 50%;
+/* Real logo image: white lettering on the dark theme, dark lettering on the light theme. */
+.brand .logo {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+/* Smaller on phones so it fits next to the "Get the app" and Menu buttons without being squeezed. */
+@media (max-width: 600px) {
+  .brand .logo {
+    height: 26px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions .btn-small {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+}
+
+/* Very narrow phones: drop the download icon so the button keeps "Get the app" on one line. */
+@media (max-width: 400px) {
+  .brand .logo {
+    height: 24px;
+  }
+
+  .header-actions .btn-small svg {
+    display: none;
+  }
+}
+
+.brand .logo-for-light,
+[data-theme="light"] .brand .logo-for-dark {
+  display: none;
+}
+
+[data-theme="light"] .brand .logo-for-light {
+  display: block;
 }
 
 .nav-links {
@@ -498,7 +557,10 @@ p {
 }
 
 /* ── BREADCRUMB ── */
+/* Blog posts only: lines up with the article's reading column. */
 .breadcrumb ol {
+  max-width: var(--w-read);
+  margin-inline: auto !important;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -590,11 +652,17 @@ p {
 }
 
 .page-hero > * {
-  max-width: 860px;
+  max-width: var(--w-read);
+}
+
+/* A page title with no screenshot beside it is centered, like the section headings. */
+section.page-hero {
+  align-items: center;
+  text-align: center;
 }
 
 .page-hero h1 {
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: var(--h1-size);
   line-height: 1.05;
 }
 
@@ -673,11 +741,12 @@ p {
 }
 
 /* Text on one side, screenshot on the other. */
+/* The text starts level with the top of the screenshot, so there is no empty gap above it. */
 .media-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
 
 .shot-row {
@@ -1048,8 +1117,10 @@ tbody th {
   color: var(--text-soft);
 }
 
+/* Reading column, centered on the page; the text inside stays left-aligned. */
 .prose > * {
-  max-width: 760px;
+  max-width: var(--w-read);
+  margin-inline: auto;
 }
 
 .prose > * + * {
@@ -1091,7 +1162,7 @@ tbody th {
 
 /* ── LEGAL PAGES ── */
 .legal h1 {
-  font-size: clamp(34px, 5vw, 48px);
+  font-size: var(--h1-size);
   margin-bottom: 8px;
 }
 
@@ -1236,11 +1307,20 @@ tbody th {
 }
 
 .article-header > :not(.cover) {
-  max-width: 760px;
+  max-width: var(--w-read);
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* The cover image lines up with the reading column. */
+.article-header > .cover {
+  width: 100%;
+  max-width: var(--w-read);
+  margin-inline: auto;
 }
 
 .article-header h1 {
-  font-size: clamp(36px, 5vw, 54px);
+  font-size: var(--h1-size);
   line-height: 1.05;
 }
 
@@ -1355,6 +1435,37 @@ tbody th {
 }
 
 /* ── FAQ ── */
+/* Heading on the left, questions on the right; stacked on smaller screens. */
+.faq-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.faq-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 96px;
+}
+
+.faq-intro p {
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .faq-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .faq-intro {
+    position: static;
+  }
+}
+
 .faq-list {
   display: flex;
   flex-direction: column;

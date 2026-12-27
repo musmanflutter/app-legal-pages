@@ -62,7 +62,7 @@ export const nav = [
       ["ChatGPT alternative", "/chatgpt-alternative/"],
     ],
   },
-  { key: "pricing", label: "Pricing", href: "/limits.html" },
+  { key: "pricing", label: "Pricing", href: "/pricing/" },
   { key: "blog", label: "Blog", href: "/blog/" },
 ];
 
@@ -74,7 +74,7 @@ export const footerColumns = [
       ["Free AI assistant app", "/free-ai-assistant-app/"],
       ["ChatGPT alternative", "/chatgpt-alternative/"],
       ["Free AI prompt library", "/prompts/"],
-      ["Pricing & limits", "/limits.html"],
+      ["Pricing & limits", "/pricing/"],
     ],
   },
   {
@@ -107,9 +107,9 @@ export const footerColumns = [
     title: "Company",
     links: [
       ["About", "/about/"],
-      ["Privacy policy", "/privacy.html"],
-      ["Terms of use", "/terms.html"],
-      ["Delete account", "/delete-account.html"],
+      ["Privacy policy", "/privacy"],
+      ["Terms of use", "/terms"],
+      ["Delete account", "/delete-account"],
     ],
   },
 ];

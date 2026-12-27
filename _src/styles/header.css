@@ -37,8 +37,49 @@
   text-decoration: none;
 }
 
-.brand img {
-  border-radius: 50%;
+/* Real logo image: white lettering on the dark theme, dark lettering on the light theme. */
+.brand .logo {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+/* Smaller on phones so it fits next to the "Get the app" and Menu buttons without being squeezed. */
+@media (max-width: 600px) {
+  .brand .logo {
+    height: 26px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions .btn-small {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+}
+
+/* Very narrow phones: drop the download icon so the button keeps "Get the app" on one line. */
+@media (max-width: 400px) {
+  .brand .logo {
+    height: 24px;
+  }
+
+  .header-actions .btn-small svg {
+    display: none;
+  }
+}
+
+.brand .logo-for-light,
+[data-theme="light"] .brand .logo-for-dark {
+  display: none;
+}
+
+[data-theme="light"] .brand .logo-for-light {
+  display: block;
 }
 
 .nav-links {
@@ -191,7 +232,10 @@
 }
 
 /* ── BREADCRUMB ── */
+/* Blog posts only: lines up with the article's reading column. */
 .breadcrumb ol {
+  max-width: var(--w-read);
+  margin-inline: auto !important;
   list-style: none;
   display: flex;
   flex-wrap: wrap;

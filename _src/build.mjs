@@ -72,8 +72,11 @@ function parsePage(file) {
   }
 }
 
+// "/x/" builds x/index.html, "/x.html" builds x.html, and "/x" (a clean address with no ending) builds x.html,
+// which GitHub Pages serves at /x.
 function outputPath(url) {
   if (url.endsWith("/")) return join(rootDir, url, "index.html");
+  if (!/\.[a-z]+$/.test(url)) return join(rootDir, url + ".html");
   return join(rootDir, url);
 }
 
@@ -104,7 +107,7 @@ buildStyles();
 buildScripts();
 
 const pages = listPages(pagesDir).map(parsePage);
-const knownUrls = new Set(pages.map((p) => p.url));
+const knownUrls = new Set(pages.flatMap((p) => [p.url, ...(p.aliases ?? [])]));
 const context = { posts: pages.filter((p) => p.type === "article") };
 let warningCount = 0;
 
@@ -113,6 +116,9 @@ for (const page of pages) {
   const out = outputPath(page.url);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
+  // "aliases": older addresses that must keep working (for example /limits.html, linked from the app).
+  // Each gets the same page, whose canonical tag points search engines to the main URL.
+  for (const alias of page.aliases ?? []) writeFileSync(outputPath(alias), html);
   const warnings = audit(page, html, knownUrls);
   warningCount += warnings.length;
   console.log(`${warnings.length ? "!" : "✓"} ${page.url}`);

@@ -12,11 +12,12 @@
 }
 
 /* Text on one side, screenshot on the other. */
+/* The text starts level with the top of the screenshot, so there is no empty gap above it. */
 .media-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
 
 .shot-row {

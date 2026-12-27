@@ -1,5 +1,6 @@
 // Site footer with a link to every page and the social media accounts.
 import { site, footerColumns, socials, footerBadges } from "../config/site.mjs";
+import { logo } from "./logo.mjs";
 import { socialIcon } from "./social-icons.mjs";
 
 function socialLinks() {
@@ -31,7 +32,7 @@ export function footer(page) {
   return `<footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/assets/tab_icon.png" alt="" width="32" height="32" loading="lazy" /><span>Hubnex AI</span></a>
+          <a class="brand" href="/" aria-label="Hubnex AI home">${logo({ lazy: true })}</a>
           <p>The all-in-one AI chat assistant for Android, made by ${site.developer}.</p>
           <p><a href="mailto:${site.email}">${site.email}</a></p>
           ${socialLinks()}

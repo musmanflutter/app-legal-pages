@@ -1,6 +1,8 @@
 // FAQ accordion, rendered from a page's "faqs" front matter.
+// Layout: heading and a contact line on the left, the questions on the right (stacked on phones).
 // If questions have a "group" and the page sets "faqTabs": true, the groups get tabs.
 // Without JavaScript every question stays visible.
+import { site } from "../config/site.mjs";
 
 function item({ q, a }) {
   return `<details class="faq-item">
@@ -35,8 +37,11 @@ export function faqSection(faqs, { heading = "Frequently asked questions", tabs 
       : `<div class="faq-list">
         ${faqs.map(item).join("\n        ")}
       </div>`;
-  return `<section class="section container container-narrow" id="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">${heading}</h2>
+  return `<section class="section container faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-intro">
+        <h2 id="faq-heading">${heading}</h2>
+        <p>Can't find your answer? Email us at <a href="mailto:${site.email}">${site.email}</a>.</p>
+      </div>
       <div data-faq>
       ${body}
       </div>

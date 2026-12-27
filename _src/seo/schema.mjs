@@ -85,7 +85,7 @@ function article(page) {
 
 export function structuredData(page) {
   const graph = page.url === "/" ? [organization(), mobileApplication(), website()] : [organization()];
-  if (page.breadcrumb) graph.push(breadcrumbList([["Home", "/"], ...page.breadcrumb]));
+  if (page.type === "article" && page.breadcrumb) graph.push(breadcrumbList([["Home", "/"], ...page.breadcrumb]));
   if (page.faqs?.length) graph.push(faqPage(page.faqs));
   if (page.type === "article") graph.push(article(page));
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);

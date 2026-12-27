@@ -5,8 +5,10 @@
   padding: 0 24px;
 }
 
+/* Narrow reading column, centered on the page; the text inside stays left-aligned. */
 .container-narrow > * {
-  max-width: 860px;
+  max-width: var(--w-read);
+  margin-inline: auto;
 }
 
 .section {
@@ -19,11 +21,20 @@
   margin-bottom: 40px;
 }
 
+/* A heading that sits alone above cards, tables or screenshots is centered (with its eyebrow and intro).
+   Headings beside a screenshot (.split, .media-split) and inside reading columns stay left-aligned. */
 .section-head {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
-  max-width: 680px;
+  max-width: var(--w-intro);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section:not(.prose):not(.container-narrow) > h2 {
+  text-align: center;
 }
 
 .section-head p {

@@ -38,7 +38,7 @@ export function renderPage(page, context) {
     <a class="skip-link" href="#main">Skip to content</a>
     ${header(page)}
     <main id="main">
-      ${page.breadcrumb ? breadcrumb(page.breadcrumb) : ""}
+      ${isArticle && page.breadcrumb ? breadcrumb(page.breadcrumb) : ""}
       ${isArticle ? articleHeader(page) : ""}
       ${expand(page.body, context)}
       ${page.faqs?.length ? faqSection(page.faqs, { heading: page.faqHeading, tabs: page.faqTabs }) : ""}
