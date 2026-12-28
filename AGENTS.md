@@ -6,7 +6,7 @@ Marketing and legal site for the Hubnex AI Android app, served by GitHub Pages a
 
 These files in the repo root are **generated** and get overwritten on every build:
 
-- `index.html`, `privacy.html`, `terms.html`, `delete-account.html`, `limits.html` (a copy of `/pricing/`)
+- `index.html`, `privacy.html`, `terms.html`, `delete-account.html`, `limits.html` (a copy of `/pricing/`), `404.html`
 - every `*/index.html` page folder (`about/`, `blog/`, `ai-for-students/`, …)
 - `style.css`, `site.js` and `sitemap.xml`
 
@@ -35,7 +35,8 @@ The site itself links to the clean addresses: `/privacy`, `/terms` and `/delete-
 - Facts about the app come from the Google Play listing and `_src/pages/pricing.html`. Don't invent features, numbers, ratings or reviews; leave a gap and ask.
 - Always write "Hubnex AI", never "Hubnex" alone (that name belongs to another company).
 - Developer name: BisonTech Studio. Platform: Android only.
-- The app has seven AI model families: ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity. The model names and which plan includes each are in `_src/config/models.mjs`; update that file (and any text that names models) when the app changes. In comparisons, compare families with families and models with models, never our families with another app's model count.
+- The app has seven AI model families: ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity. The model names and which plan includes each are in `_src/config/models.mjs`; update that file (and any text that names models) when the app changes. The animated phones read it too; a new model also needs its app label in `TAGS` in `_src/components/demo-phone.mjs`. In comparisons, compare families with families and models with models, never our families with another app's model count.
+- Google Play rating: `playRating` in `_src/config/site.mjs`. Reviews: `_src/components/reviews.mjs`, only real ones, in the reviewer's own words.
 - Keyword research, with which keyword belongs on which page: `_src/docs/hubnex-keyword-research.md`.
 - Every new page needs a unique title and description, one H1 containing its main keyword, 500+ words for landing pages, and links to and from related pages (add it to the footer in `_src/config/site.mjs`).
 

@@ -82,6 +82,7 @@ section.page-hero {
 .page-hero h1 {
   font-size: var(--h1-size);
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 .page-hero .lead {
@@ -98,42 +99,19 @@ section.page-hero {
 }
 
 .model-strip {
-  padding: 28px 0;
+  padding: 56px 0;
   overflow: hidden;
 }
 
-.model-strip h2 {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--text-muted);
-  text-align: center;
-  margin-bottom: 18px;
+.model-strip .section-head {
+  max-width: none;
+  margin-bottom: 28px;
 }
 
-.pill-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pill-list li {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.pill-list .pill-auto {
-  background: var(--brand-gradient);
-  border-color: transparent;
-  color: #ffffff;
+@media (max-width: 600px) {
+  .model-strip {
+    padding: 40px 0;
+  }
 }
 
 /* Inner page hero with a screenshot beside the text. */

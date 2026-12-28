@@ -2,7 +2,8 @@
 .marquee {
   display: flex;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  padding: 7px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .marquee-track {
@@ -12,7 +13,13 @@
   display: flex;
   flex-shrink: 0;
   gap: 14px;
-  animation: marquee 45s linear infinite;
+  animation: marquee 48s linear infinite;
+}
+
+/* The middle row moves the other way. */
+.marquee:nth-of-type(odd) .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 56s;
 }
 
 .marquee:hover .marquee-track {
@@ -23,24 +30,12 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 20px 10px 10px;
+  padding: 9px 22px 9px 9px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--family) 50%, var(--border));
+  background: color-mix(in srgb, var(--family) 10%, var(--surface));
   font-weight: 700;
   white-space: nowrap;
-}
-
-.family {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.family small {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-muted);
 }
 
 .logo-dot {

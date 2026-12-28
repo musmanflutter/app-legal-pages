@@ -1,7 +1,7 @@
 ---
 {
   "url": "/",
-  "updated": "2026-11-24",
+  "updated": "2026-12-28",
   "nav": "",
   "title": "Hubnex AI: All-in-One AI App with ChatGPT, Claude & Gemini",
   "description": "Free all-in-one AI app with every top AI model: ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen, Perplexity and more in one chat, or let Auto choose.",
@@ -71,12 +71,12 @@
         <a class="btn" href="#features">See what it can do</a>
       </div>
       <p class="hero-meta">
-        <span><span class="star" aria-hidden="true">★</span> <strong>4.6</strong> on Google Play</span>
+        <span><span class="star" aria-hidden="true">★</span> <strong>{{rating}}</strong> on Google Play</span>
         <span>Free to start</span>
         <span>Android 7.0 and up</span>
       </p>
     </div>
-    {{shot:model-picker:eager}}
+    {{demo:picker}}
   </div>
   {{models}}
 </section>
@@ -92,31 +92,12 @@
     <div><dt>Platform</dt><dd>Android 7.0 and up</dd></div>
     <div><dt>AI models</dt><dd>ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen, Perplexity</dd></div>
     <div><dt>Price</dt><dd>Free · Pro $10/mo · Max $20/mo</dd></div>
-    <div><dt>Rating</dt><dd>4.6 on Google Play</dd></div>
+    <div><dt>Rating</dt><dd>{{rating}} on Google Play</dd></div>
     <div><dt>Released</dt><dd>February 2026</dd></div>
   </dl>
 </section>
 
-<section class="section container" aria-labelledby="action-heading">
-  <div class="section-head">
-    <span class="eyebrow">See it in action</span>
-    <h2 id="action-heading">Search the web, create images and think step by step</h2>
-  </div>
-  <div class="shot-row">
-    <div class="shot-item">
-      {{shot:web-search}}
-      <p class="shot-caption"><a href="/ai-web-search/">Web search with source links</a></p>
-    </div>
-    <div class="shot-item">
-      {{shot:image-generation}}
-      <p class="shot-caption"><a href="/ai-image-generator/">AI image generator</a></p>
-    </div>
-    <div class="shot-item">
-      {{shot:thinking-mode}}
-      <p class="shot-caption">Thinking Mode shows its thinking</p>
-    </div>
-  </div>
-</section>
+{{explore}}
 
 <section class="section container" id="features" aria-labelledby="features-heading">
   <div class="section-head">
@@ -124,59 +105,62 @@
     <h2 id="features-heading">Everything you need in one AI assistant app</h2>
   </div>
   <div class="grid">
-    <article class="card card-wide">
+    <article class="card card-wide has-art">
+      {{art:auto}}
       <div class="stack">
         <h3>Use ChatGPT, Claude and Gemini in one app</h3>
         <p>Switch between ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity in the same conversation. Not sure which AI is best for a task? Keep Auto on and Hubnex AI routes each prompt to a model that fits it.</p>
       </div>
-      <ul class="pill-list">
-        <li class="pill-auto">Auto</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>DeepSeek</li><li>Grok</li><li>Qwen</li><li>Perplexity</li>
-      </ul>
+      {{familyLine}}
     </article>
-    <a class="card" href="/ai-web-search/">
-      <span class="icon">{{icon:globe}}</span>
-      <h3>AI chat with web search</h3>
-      <p>Current answers for news and research, with source links you can check. Grok can even search live posts on X.</p>
-      <span class="more">AI web search</span>
-    </a>
-    <a class="card" href="/ai-image-generator/">
-      <span class="icon">{{icon:image}}</span>
-      <h3>AI image generator</h3>
-      <p>Create images with GPT Image 2, or use Image Studio templates to turn a selfie into a headshot, action figure or anime portrait.</p>
-      <span class="more">AI image generator</span>
-    </a>
-    <a class="card" href="/chat-with-pdf/">
-      <span class="icon">{{icon:file}}</span>
-      <h3>Chat with PDFs and files</h3>
-      <p>Upload PDF, TXT, CSV, Markdown or JSON files, or up to 10 photos, to summarize, compare or ask questions.</p>
-      <span class="more">Chat with PDF</span>
-    </a>
-    <a class="card" href="/ai-writing-assistant/">
-      <span class="icon">{{icon:pen}}</span>
-      <h3>AI writing assistant</h3>
-      <p>Write and rewrite emails, essays, scripts and posts, and fix grammar and tone.</p>
-      <span class="more">AI writing assistant</span>
-    </a>
-    <article class="card">
-      <span class="icon">{{icon:brain}}</span>
-      <h3>Thinking Mode</h3>
-      <p>For math, coding and logic: watch a live "Thinking for 5s" timer, then open the step-by-step thinking behind the answer.</p>
-    </article>
-    <article class="card">
-      <span class="icon">{{icon:mic}}</span>
-      <h3>AI voice to text</h3>
-      <p>Speak instead of typing with built-in voice input, then send your message to any model.</p>
-    </article>
-    <article class="card">
-      <span class="icon">{{icon:auto}}</span>
-      <h3>Regenerate, edit and share</h3>
-      <p>Get a fresh answer with one tap, edit your last message to ask again, and share any answer. Inappropriate answers can be reported.</p>
-    </article>
-    <article class="card">
-      <span class="icon">{{icon:chat}}</span>
-      <h3>Your chats, organized</h3>
-      <p>Search your chat history, pin important chats to the top, rename them, and switch between light and dark mode.</p>
-    </article>
+    <div class="grid grid-four">
+      <a class="card" href="/ai-web-search/">
+        {{art:search}}
+        <h3>AI chat with web search</h3>
+        <p>Current answers for news and research, with source links you can check. Grok can even search live posts on X.</p>
+        <span class="more">AI web search</span>
+      </a>
+      <a class="card" href="/ai-image-generator/">
+        {{art:image}}
+        <h3>AI image generator</h3>
+        <p>Create images with GPT Image 2, or use Image Studio templates to turn a selfie into a headshot, action figure or anime portrait.</p>
+        <span class="more">AI image generator</span>
+      </a>
+      <a class="card" href="/chat-with-pdf/">
+        {{art:pdf}}
+        <h3>Chat with PDFs and files</h3>
+        <p>Upload PDF, TXT, CSV, Markdown or JSON files, or up to 10 photos, to summarize, compare or ask questions.</p>
+        <span class="more">Chat with PDF</span>
+      </a>
+      <a class="card" href="/ai-writing-assistant/">
+        {{art:write}}
+        <h3>AI writing assistant</h3>
+        <p>Write and rewrite emails, essays, scripts and posts, and fix grammar and tone.</p>
+        <span class="more">AI writing assistant</span>
+      </a>
+    </div>
+    <div class="grid grid-four">
+      <article class="card">
+        {{art:think}}
+        <h3>Thinking Mode</h3>
+        <p>For math, coding and logic: watch a live "Thinking for 5s" timer, then open the step-by-step thinking behind the answer.</p>
+      </article>
+      <article class="card">
+        {{art:voice}}
+        <h3>AI voice to text</h3>
+        <p>Speak instead of typing with built-in voice input, then send your message to any model.</p>
+      </article>
+      <article class="card">
+        {{art:redo}}
+        <h3>Regenerate, edit and share</h3>
+        <p>Get a fresh answer with one tap, edit your last message to ask again, and share any answer. Inappropriate answers can be reported.</p>
+      </article>
+      <article class="card">
+        {{art:chats}}
+        <h3>Your chats, organized</h3>
+        <p>Search your chat history, pin important chats to the top, rename them, and switch between light and dark mode.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -295,28 +279,4 @@
   <p class="note"><a href="/pricing/">Compare plans and daily limits in detail</a></p>
 </section>
 
-<section class="band" aria-labelledby="reviews-heading">
-  <div class="container section">
-    <div class="section-head">
-      <h2 id="reviews-heading">What people say on Google Play</h2>
-      <p>Rated 4.6 on Google Play.</p>
-    </div>
-    <div class="scroll-row">
-      <figure class="card review">
-        <span class="review-source">Google Play</span>
-        <blockquote>“Amazing app! Multiple AIs in one place, fast &amp; super helpful.”</blockquote>
-        <figcaption>Siddique C.</figcaption>
-      </figure>
-      <figure class="card review">
-        <span class="review-source">Google Play</span>
-        <blockquote>“Very useful.”</blockquote>
-        <figcaption>Hamza N.</figcaption>
-      </figure>
-      <figure class="card review">
-        <span class="review-source">Google Play</span>
-        <blockquote>“Nice app.”</blockquote>
-        <figcaption>Mudassir S.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
+{{reviews}}

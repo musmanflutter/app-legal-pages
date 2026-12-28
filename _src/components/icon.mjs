@@ -5,6 +5,7 @@ const ICONS = {
   image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01",
   brain: "M9 3a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v1a4 4 0 0 0 7 2.6V3.4A4 4 0 0 0 9 3zM15 3a4 4 0 0 1 4 4v1a3 3 0 0 1 0 6v1a4 4 0 0 1-7 2.6",
   pin: "M9 4h6l-1 6 4 3H6l4-3zM12 13v8",
+  bookmark: "M6 3h12v18l-6-4-6 4z",
   reply: "M9 14 4 9l5-5M4 9h11a5 5 0 0 1 5 5v6",
   file: "M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6",
   mic: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",

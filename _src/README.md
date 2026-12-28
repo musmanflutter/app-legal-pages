@@ -23,11 +23,12 @@ _src/
 │   └── screenshots.mjs     app screenshots and the placeholders for missing ones
 ├── components/             shared pieces: head, header, breadcrumb, faq, cta-band, footer,
 │                           play-button, icon, screenshot, model-strip, price-calculator,
+│                           demo-phone (animated app), explore, feature-art, reviews,
 │                           blog (cover, post header, share buttons, post list), mobile-cta
 ├── seo/schema.mjs          structured data (JSON-LD) for Google
 ├── utils/html.mjs          small text helpers
 ├── styles/                 CSS split by area; tokens.css holds colors and fonts
-├── scripts/                small optional JavaScript: copy buttons, FAQ tabs, price calculator
+├── scripts/                small optional JavaScript: menus, copy buttons, FAQ tabs, price calculator, animated phones
 ├── pages/                  one file per page (blog posts in pages/blog/)
 └── docs/                   notes such as the keyword research (not published)
 ```
@@ -72,6 +73,7 @@ Front matter fields:
 | `title`, `description` | yes | `<title>` and meta description |
 | `nav` | no | Key of the header link to highlight (see `config/site.mjs`) |
 | `breadcrumb` | blog posts | Breadcrumb trail after "Home", plus BreadcrumbList schema. Shown on blog posts only; other pages ignore it |
+| `noindex` | no | `true` keeps the page out of Google and `sitemap.xml` (used by `/404.html`, which GitHub Pages shows for broken links) |
 | `aliases` | no | Older addresses that must keep working, e.g. `["/limits.html"]`. The build writes the same page there; its canonical tag points to `url` |
 | `faqs` | no | FAQ section at the end of the page, plus FAQPage schema. Each item can have a `group` |
 | `faqTabs` | no | `true` shows the FAQ `group`s as tabs |
@@ -99,7 +101,12 @@ The post header (title, date, read time, share buttons, cover) is added for you;
 | `{{downloadUrl}}` | The tracked download link |
 | `{{icon:name}}` | An icon from `components/icon.mjs` |
 | `{{shot:id}}` | A screenshot from `config/screenshots.mjs`; add `:eager` for one near the top of the page |
-| `{{models}}` | The scrolling strip of model families, logos and model names |
+| `{{demo:name}}` | An animated phone: `picker`, `models`, `figure`, `search` or `keep`. The app screens are drawn in `components/demo-phone.mjs`; what happens when is in `scripts/demo-phones.js` |
+| `{{art:name}}` | The small moving picture on a feature card (`components/feature-art.mjs`) |
+| `{{explore}}`, `{{reviews}}` | The homepage's "See it in action" tabs and the Google Play reviews |
+| `{{familyLine}}` | The family names with a line between them |
+| `{{rating}}` | The Google Play rating, `playRating` in `config/site.mjs` |
+| `{{models}}` | Three scrolling rows with every AI model |
 | `{{modelTable}}` | Table of every model and which plans include it |
 | `{{calculator}}` | The "what you pay today" price calculator |
 | `{{familyCount}}`, `{{modelCount}}` | How many AI families and chat models the app has, counted from `config/models.mjs`. Also works in the front matter |

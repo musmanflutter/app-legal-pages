@@ -102,3 +102,26 @@
 [data-faq-group] + [data-faq-group] {
   margin-top: 12px;
 }
+
+.faq-list[hidden] {
+  display: none;
+}
+
+/* Phones: the topic buttons stay in one row that scrolls sideways. */
+@media (max-width: 600px) {
+  .faq-section > * {
+    min-width: 0;
+  }
+
+  .faq-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding: 0 16px;
+  }
+
+  .faq-tabs button {
+    flex: none;
+  }
+}

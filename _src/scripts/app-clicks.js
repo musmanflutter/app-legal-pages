@@ -8,6 +8,7 @@ document.addEventListener("click", (event) => {
   if (link.closest(".mobile-cta")) location = "mobile_bar";
   else if (link.closest("header")) location = "header";
   else if (link.closest("footer")) location = "footer";
+  else if (link.closest(".reviews")) location = "reviews";
   else if (link.closest(".hero")) location = "hero";
   window.gtag("event", "app_download_click", {
     link_location: location,

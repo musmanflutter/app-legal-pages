@@ -89,3 +89,26 @@
 .media-split .shot-row .shot-item {
   width: 100%;
 }
+
+/* Phones: a row of screenshots becomes one row to swipe, instead of a long stack. */
+@media (max-width: 600px) {
+  .shot-row,
+  .media-split .shot-row {
+    display: flex;
+    justify-content: safe center;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding: 0 16px 12px;
+  }
+
+  .shot-row .shot-item,
+  .media-split .shot-row .shot-item {
+    flex: 0 0 72%;
+    width: auto;
+    margin: 0;
+    scroll-snap-align: center;
+  }
+}

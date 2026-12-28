@@ -1,18 +1,26 @@
-// Header dropdowns: keep only one open, close on outside click or Escape.
+// Header menus. The lists open without JavaScript; this closes them:
+// the phone menu on a tap outside or Escape, and an open desktop list on Escape.
 (() => {
+  const menu = document.querySelector(".nav-menu");
   const drops = [...document.querySelectorAll(".nav-drop")];
-  if (!drops.length) return;
-  const closeAll = (except) => drops.forEach((d) => d !== except && d.removeAttribute("open"));
-  drops.forEach((d) => d.addEventListener("toggle", () => d.open && closeAll(d)));
+
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".nav-drop")) closeAll();
+    if (menu && !e.target.closest(".nav-menu")) menu.removeAttribute("open");
   });
+
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    const open = drops.find((d) => d.open);
-    if (open) {
-      open.removeAttribute("open");
-      open.querySelector("summary").focus();
+    if (menu?.open) {
+      menu.removeAttribute("open");
+      menu.querySelector("summary").focus();
     }
+    drops.forEach((d) => d.matches(":hover, :focus-within") && d.classList.add("is-closed"));
+  });
+
+  // A list closed with Escape can open again once the mouse or the keyboard comes back to it.
+  drops.forEach((d) => {
+    const reopen = () => d.classList.remove("is-closed");
+    d.addEventListener("mouseenter", reopen);
+    d.addEventListener("focusout", (e) => !d.contains(e.relatedTarget) && reopen());
   });
 })();

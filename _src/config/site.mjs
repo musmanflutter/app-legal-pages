@@ -11,6 +11,12 @@ export const site = {
   // Canonical store listing, used in structured data.
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.hubnexai.app",
 
+  // Rating shown on the Google Play listing, used on the pages as {{rating}} (checked 2026-12-28).
+  playRating: "4.7",
+
+  // Launch video on YouTube. It opens from the "Watch the full video" button, and only loads after a click.
+  launchVideoId: "KdRGLEuoh5s",
+
   // GA4 Measurement ID of the "Hubnex AI Website" stream in the "hubnex-ai" property
   // (Admin → Data streams → Hubnex AI Website). Empty = no tracking script.
   gaMeasurementId: "G-MNJGT72RNT",
@@ -29,23 +35,27 @@ export const socials = [
   { name: "Facebook", url: "https://www.facebook.com/hubnexai" },
 ];
 
-// Header navigation. An entry with "items" is a dropdown; "key" matches a page's "nav" field
-// so the right top-level item is highlighted.
+// Header navigation. An entry with "items" has a dropdown list: "href" is its overview page and "all" is the
+// text of the link to that page inside the list. "key" matches a page's "nav" field so the right
+// top-level item is highlighted.
 export const nav = [
   {
     key: "features",
     label: "Features",
+    href: "/features/",
+    all: "See all features",
     items: [
       ["AI image generator", "/ai-image-generator/"],
       ["Chat with PDF", "/chat-with-pdf/"],
       ["AI web search", "/ai-web-search/"],
       ["AI writing assistant", "/ai-writing-assistant/"],
-      ["All features", "/#features"],
     ],
   },
   {
     key: "students",
     label: "Use cases",
+    href: "/use-cases/",
+    all: "See all use cases",
     items: [
       ["AI for students", "/ai-for-students/"],
       ["AI homework helper", "/ai-homework-helper/"],
@@ -54,6 +64,8 @@ export const nav = [
   {
     key: "compare",
     label: "Compare",
+    href: "/compare/",
+    all: "See all comparisons",
     items: [
       ["Hubnex AI vs ChatGPT", "/hubnex-ai-vs-chatgpt/"],
       ["Hubnex AI vs Claude", "/hubnex-ai-vs-claude/"],
@@ -81,6 +93,7 @@ export const footerColumns = [
   {
     title: "Features",
     links: [
+      ["All features", "/features/"],
       ["AI image generator", "/ai-image-generator/"],
       ["Chat with PDF", "/chat-with-pdf/"],
       ["AI with web search", "/ai-web-search/"],
@@ -90,6 +103,7 @@ export const footerColumns = [
   {
     title: "Use cases",
     links: [
+      ["All use cases", "/use-cases/"],
       ["AI for students", "/ai-for-students/"],
       ["AI homework helper", "/ai-homework-helper/"],
     ],
@@ -97,6 +111,7 @@ export const footerColumns = [
   {
     title: "Compare",
     links: [
+      ["All comparisons", "/compare/"],
       ["Hubnex AI vs ChatGPT", "/hubnex-ai-vs-chatgpt/"],
       ["Hubnex AI vs Claude", "/hubnex-ai-vs-claude/"],
       ["Hubnex AI vs Perplexity", "/hubnex-ai-vs-perplexity/"],

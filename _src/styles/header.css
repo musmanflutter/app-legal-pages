@@ -40,36 +40,26 @@
 /* Real logo image: white lettering on the dark theme, dark lettering on the light theme. */
 .brand .logo {
   display: block;
-  height: 34px;
+  height: 32px;
   width: auto;
   max-width: none;
   flex-shrink: 0;
 }
 
-/* Smaller on phones so it fits next to the "Get the app" and Menu buttons without being squeezed. */
+/* Smaller on phones. The menu button stands alone there: the bar at the bottom already has the download button. */
 @media (max-width: 600px) {
   .brand .logo {
     height: 26px;
   }
 
-  .header-actions {
-    gap: 8px;
-  }
-
-  .header-actions .btn-small {
-    padding: 0 14px;
-    white-space: nowrap;
+  .header-actions .btn {
+    display: none;
   }
 }
 
-/* Very narrow phones: drop the download icon so the button keeps "Get the app" on one line. */
 @media (max-width: 400px) {
   .brand .logo {
     height: 24px;
-  }
-
-  .header-actions .btn-small svg {
-    display: none;
   }
 }
 
@@ -93,47 +83,44 @@
 
 .nav-links a,
 .nav-menu a,
-.nav-drop summary,
 .nav-group summary {
   color: var(--text-soft);
+  transition: color 0.15s;
 }
 
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.is-active,
 .nav-links a[aria-current="page"],
+.nav-drop:hover > a,
+.nav-drop:focus-within > a,
+.nav-menu a:hover,
+.nav-menu a.is-active,
 .nav-menu a[aria-current="page"],
-.nav-drop summary.is-active,
+.nav-group summary:hover,
 .nav-group summary.is-active {
   color: var(--text);
+  text-decoration: none;
 }
 
-/* Desktop dropdowns */
+/* Desktop: hover or keyboard focus opens the list, a click on the name opens its overview page. */
 .nav-drop {
   position: relative;
 }
 
-.nav-drop summary,
-.nav-group summary {
-  list-style: none;
-  cursor: pointer;
+.nav-drop > a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 10px 0;
 }
 
-.nav-drop summary::-webkit-details-marker,
-.nav-group summary::-webkit-details-marker {
-  display: none;
-}
-
-.nav-drop summary:hover {
-  color: var(--text);
-}
-
-.nav-drop summary svg,
+.nav-drop > a svg,
 .nav-group summary svg {
   transition: transform 0.15s ease;
 }
 
-.nav-drop[open] summary svg,
+.nav-drop:hover > a svg,
 .nav-group[open] summary svg {
   transform: rotate(180deg);
 }
@@ -141,7 +128,7 @@
 .nav-drop-panel {
   position: absolute;
   left: 50%;
-  top: calc(100% + 14px);
+  top: calc(100% + 6px);
   transform: translateX(-50%);
   min-width: 240px;
   display: flex;
@@ -151,6 +138,27 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* Bridges the gap under the name, so the list stays open while the mouse moves down to it. */
+.nav-drop-panel::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 8px;
+}
+
+.nav-drop:hover .nav-drop-panel,
+.nav-drop:focus-within .nav-drop-panel {
+  visibility: visible;
+  opacity: 1;
+}
+
+.nav-drop.is-closed .nav-drop-panel {
+  visibility: hidden;
 }
 
 .nav-drop-panel a {
@@ -161,17 +169,36 @@
 
 .nav-drop-panel a:hover {
   background: color-mix(in srgb, var(--text) 7%, transparent);
-  color: var(--text);
-  text-decoration: none;
 }
 
-.nav-drop-panel a:last-child:not(:only-child) {
+.nav-links .nav-all,
+.nav-menu .nav-group-panel .nav-all {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.nav-links .nav-all {
   margin-top: 4px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
 }
 
 /* Mobile menu groups */
+.nav-group summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-group summary::-webkit-details-marker {
+  display: none;
+}
+
 .nav-menu .nav-group summary {
   width: 100%;
+  height: auto;
   min-height: 0;
   justify-content: space-between;
   padding: 12px 14px;
@@ -199,12 +226,13 @@
 .nav-menu summary {
   list-style: none;
   cursor: pointer;
-  min-height: 44px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
-  padding: 0 16px;
+  justify-content: center;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 12px;
   font-weight: 700;
 }
 

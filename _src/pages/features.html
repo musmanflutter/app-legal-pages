@@ -1,0 +1,123 @@
+---
+{
+  "url": "/features/",
+  "updated": "2026-12-28",
+  "nav": "features",
+  "title": "Hubnex AI Features: Chat, Search, Images, Files & Memory",
+  "description": "Every Hubnex AI feature on one page: seven AI families in one chat, web search with sources, AI images, PDF and photo uploads, Thinking Mode and pinned memory.",
+  "faqs": [
+    {
+      "q": "Which Hubnex AI features are free?",
+      "a": "The Free plan includes AI chat with fast models from all seven families, web search, image generation and file uploads, under a daily limit. Pro and Max raise the limit and add stronger models. See <a href=\"/pricing/\">plans and daily limits</a>."
+    },
+    {
+      "q": "Do the features work with every AI model?",
+      "a": "You can switch between ChatGPT, Claude, Gemini, DeepSeek, Grok, Qwen and Perplexity in the same chat, and use web search and uploads along the way. Two things belong to one model: images are made by GPT Image 2, and live X search needs a Grok model."
+    },
+    {
+      "q": "What can Hubnex AI not do?",
+      "a": "It doesn't make videos, slides or websites, and it isn't on iPhone or PC yet. Hubnex AI is an Android app for chatting, researching, studying, writing and creating images."
+    }
+  ]
+}
+---
+<section class="container page-hero">
+  <h1>All Hubnex AI features</h1>
+  <p class="lead">Everything the app can do, on one page: {{familyCount}} AI families in one chat, live web search, images, files, voice and a memory you control. Open any card to read more.</p>
+  <div class="actions">{{play}}</div>
+</section>
+
+<section class="section container split split-center" aria-labelledby="switch-heading">
+  <div class="stack">
+    <span class="eyebrow">{{modelCount}} chat models</span>
+    <h2 id="switch-heading">Switch between every AI in one tap</h2>
+    <p>Open the model list, pick ChatGPT, Claude, Gemini or any other family, and carry on in the same chat. The next AI reads the conversation so far, so you don't have to explain everything again.</p>
+    <p>Don't want to choose? Leave Auto-Detect on and the app sends each message to a model that suits it. Every family also has its own Auto option.</p>
+    <p><a href="/pricing/">See every model by plan</a></p>
+  </div>
+  {{demo:models}}
+</section>
+
+<section class="section container" aria-labelledby="work-heading">
+  <div class="section-head">
+    <span class="eyebrow">Create and research</span>
+    <h2 id="work-heading">Search the web, make images and read files</h2>
+    <p>Four tools you can use in any chat. Each has its own page with examples and tips.</p>
+  </div>
+  <div class="grid grid-four">
+    <a class="card" href="/ai-web-search/">
+      {{art:search}}
+      <h3>Web search with sources</h3>
+      <p>For news, prices, weather and anything else that changes. The answer links to the pages it used.</p>
+      <span class="more">AI web search</span>
+    </a>
+    <a class="card" href="/ai-image-generator/">
+      {{art:image}}
+      <h3>Images and Image Studio</h3>
+      <p>Describe a picture, or start from a template for a headshot, logo, product ad or poster. Reply to an image to change it.</p>
+      <span class="more">AI image generator</span>
+    </a>
+    <a class="card" href="/chat-with-pdf/">
+      {{art:pdf}}
+      <h3>PDFs, files and photos</h3>
+      <p>Add a file of up to 20 MB, or up to 10 photos in one message, and ask for a summary or one exact answer.</p>
+      <span class="more">Chat with PDF</span>
+    </a>
+    <a class="card" href="/ai-writing-assistant/">
+      {{art:write}}
+      <h3>Writing and emails</h3>
+      <p>Turn a rough idea into an email with a subject line, ready to copy, or make your own text shorter and clearer.</p>
+      <span class="more">AI writing assistant</span>
+    </a>
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="chat-heading">
+  <div class="section-head">
+    <span class="eyebrow">In every chat</span>
+    <h2 id="chat-heading">Small tools that make answers better</h2>
+  </div>
+  <div class="grid grid-four">
+    <article class="card">
+      {{art:think}}
+      <h3>Thinking Mode</h3>
+      <p>The AI works through a hard question before it answers. Tap the timer to read its steps, which helps most with math, science and code.</p>
+    </article>
+    <article class="card">
+      {{art:voice}}
+      <h3>Voice input</h3>
+      <p>Tap the microphone and talk. Your words turn into text that you can check before you send it.</p>
+    </article>
+    <article class="card">
+      {{art:redo}}
+      <h3>Try again, edit or share</h3>
+      <p>Ask for a new answer with one tap, correct your last message, or send a good answer to a friend.</p>
+    </article>
+    <article class="card">
+      {{art:chats}}
+      <h3>Chat history</h3>
+      <p>Search old chats, rename them and pin the important ones to the top. They sync across your Android devices.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section container split split-center" aria-labelledby="keep-heading">
+  <div class="stack">
+    <span class="eyebrow">Memory</span>
+    <h2 id="keep-heading">Tell the AI what it must not forget</h2>
+    <p>Long-press a message and tap Keep Message. It stays in the AI's active memory, even in very long chats. Use it for your diet, your exam syllabus, or the tone you want in every email.</p>
+    <p>Older parts of a long chat are summarized for you in the background, and you can reply to one exact message so the AI knows which part you mean.</p>
+    <p><a href="/blog/ai-chatbot-with-best-memory/">Which AI chatbot has the best memory?</a></p>
+  </div>
+  {{demo:keep}}
+</section>
+
+<section class="section container prose" aria-labelledby="start-heading">
+  <h2 id="start-heading">Where to start</h2>
+  <ul>
+    <li><strong>Studying?</strong> See how students use the app on the <a href="/ai-for-students/">AI for students</a> page.</li>
+    <li><strong>Not sure what to ask?</strong> Copy a ready-made question from the <a href="/prompts/">free prompt library</a>.</li>
+    <li><strong>Already use another AI app?</strong> <a href="/compare/">Compare Hubnex AI</a> with ChatGPT, Claude, Perplexity, Poe and AI Fiesta.</li>
+    <li><strong>Have a task in mind?</strong> Browse <a href="/use-cases/">what you can use Hubnex AI for</a>.</li>
+  </ul>
+</section>

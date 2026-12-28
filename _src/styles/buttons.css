@@ -57,3 +57,8 @@
   align-items: center;
   gap: 12px 28px;
 }
+
+.actions-center {
+  justify-content: center;
+  gap: 12px;
+}
