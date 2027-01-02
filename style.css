@@ -3438,6 +3438,15 @@ tbody th {
   border-color: var(--brand-blue);
 }
 
+/* Copyable example prompts inside a post. */
+.prose blockquote {
+  margin-block: 12px 8px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--brand-purple);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+}
+
 /* ── PRICE CALCULATOR ── */
 .calc {
   display: grid;
